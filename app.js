@@ -1,6 +1,8 @@
 // RWTH Tennis Court Booking Monitor Controller
 
-const API_URL = '/api/courts';
+const API_URL = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' 
+  ? '/api/courts' 
+  : '/.netlify/functions/courts';
 
 // Register Service Worker for PWA
 if ('serviceWorker' in navigator) {
