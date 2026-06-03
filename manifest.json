@@ -1,0 +1,21 @@
+{
+  "short_name": "Tennis RWTH",
+  "name": "RWTH Tennis Court Belegung",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ],
+  "start_url": "./index.html",
+  "background_color": "#f4f6fa",
+  "theme_color": "#f4f6fa",
+  "display": "standalone",
+  "orientation": "portrait"
+}

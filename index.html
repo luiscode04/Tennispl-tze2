@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Echtzeit-Belegungsmonitor für die RWTH Aachen Tennisplätze (Professor-Pirlet-Straße). Sehen Sie freie Spielzeiten auf einen Blick.">
+  
+  <!-- SEO & Open Graph -->
+  <title>TENNIS RWTH - Live Belegungsplan</title>
+  <meta property="og:title" content="TENNIS RWTH - Live Belegungsplan">
+  <meta property="og:description" content="Freie Tennisplätze am Königshügel in Echtzeit finden.">
+  <meta property="og:type" content="website">
+  
+  <!-- PWA & Mobile Web -->
+  <meta name="theme-color" content="#f4f6fa">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="manifest" href="manifest.json">
+  
+  <!-- Stylesheets -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+  <div class="app-container">
+    <header class="app-header">
+      <div class="header-main">
+        <h1 id="app-title">TENNIS RWTH</h1>
+        <button id="refresh-btn" class="refresh-button" aria-label="Aktualisieren">
+          <svg class="refresh-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+            <path d="M3 3v5h5"></path>
+            <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path>
+            <path d="M16 16h5v5"></path>
+          </svg>
+        </button>
+      </div>
+      <div class="date-container" id="date-display">Lade Datum...</div>
+    </header>
+
+    <main class="courts-list" id="courts-container">
+      <!-- Loading Skeleton (Repeated 6 times) -->
+      <div class="court-card skeleton">
+        <div class="court-icon-col"></div>
+        <div class="court-number-col"></div>
+        <div class="court-status-col"></div>
+      </div>
+      <div class="court-card skeleton">
+        <div class="court-icon-col"></div>
+        <div class="court-number-col"></div>
+        <div class="court-status-col"></div>
+      </div>
+      <div class="court-card skeleton">
+        <div class="court-icon-col"></div>
+        <div class="court-number-col"></div>
+        <div class="court-status-col"></div>
+      </div>
+      <div class="court-card skeleton">
+        <div class="court-icon-col"></div>
+        <div class="court-number-col"></div>
+        <div class="court-status-col"></div>
+      </div>
+      <div class="court-card skeleton">
+        <div class="court-icon-col"></div>
+        <div class="court-number-col"></div>
+        <div class="court-status-col"></div>
+      </div>
+      <div class="court-card skeleton">
+        <div class="court-icon-col"></div>
+        <div class="court-number-col"></div>
+        <div class="court-status-col"></div>
+      </div>
+    </main>
+
+    <footer class="app-footer">
+      <p class="sync-status" id="sync-display">Wird aktualisiert...</p>
+      <div class="disclaimer-links">
+        <a href="https://hochschulsport.rwth-aachen.de/cms/hsz/sport/sportanlagen/sportzentrum-koenigshuegel/aussensportanlagen-koenigshuegel/~lqcm/tennisanlage-prof-pirlet-strasse/" target="_blank" rel="noopener">Offizielle HSZ Webseite</a>
+      </div>
+    </footer>
+  </div>
+
+  <script src="app.js?v=2"></script>
+</body>
+</html>

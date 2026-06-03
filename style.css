@@ -1,0 +1,352 @@
+/* CSS Design System for TENNIS RWTH */
+
+:root {
+  /* HSL Light Mode Color Palette */
+  --bg-primary: hsl(220, 20%, 96%);      /* Clean Light Grey-Blue */
+  --bg-secondary: hsl(0, 0%, 100%);     /* Pure White Card Background */
+  --border-color: hsl(214, 16%, 90%);   /* Very Light Grey-Blue Border */
+  
+  --text-primary: hsl(224, 40%, 12%);   /* Deep Charcoal Navy */
+  --text-secondary: hsl(215, 12%, 48%); /* Muted Slate Grey */
+  
+  /* Status Colors (Optimized for light background readability) */
+  --color-free: hsl(142, 65%, 32%);       /* Forest Green */
+  --color-free-bg: hsl(142, 60%, 93%);    /* Soft Light Green Backing */
+  --color-warning: hsl(354, 70%, 44%);    /* Deep Warning Red */
+  --color-warning-bg: hsl(354, 60%, 95%); /* Soft Light Red Backing */
+  --color-booked: hsl(215, 10%, 42%);     /* Muted Grey */
+  --color-booked-bg: hsl(218, 10%, 93%);  /* Muted Grey Backing */
+  
+  /* Fonts & Radius */
+  --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --radius-lg: 20px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --shadow-glow-green: 0 4px 12px rgba(22, 163, 74, 0.12);
+  --shadow-glow-red: 0 4px 12px rgba(220, 38, 38, 0.12);
+  --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.04), 0 1px 3px rgba(0, 0, 0, 0.02);
+}
+
+/* Reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 20px;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* App Shell Layout */
+.app-container {
+  width: 100%;
+  max-width: 480px; /* Locked to clean mobile layout */
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--card-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Header */
+.app-header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 16px;
+}
+
+.header-main {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+h1 {
+  font-size: 1.8rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: var(--text-primary);
+}
+
+.date-container {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+  text-transform: capitalize;
+}
+
+/* Refresh Button */
+.refresh-button {
+  background: rgba(0, 0, 0, 0.02);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+
+.refresh-button:hover {
+  background: rgba(0, 0, 0, 0.06);
+  border-color: var(--text-secondary);
+  transform: rotate(30deg);
+}
+
+.refresh-icon {
+  width: 18px;
+  height: 18px;
+  transition: transform 0.6s ease;
+}
+
+.refresh-button.loading .refresh-icon {
+  animation: spin 1s linear infinite;
+}
+
+/* Courts List & Cards */
+.courts-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.court-card {
+  display: flex;
+  align-items: center;
+  background: hsl(220, 20%, 98%);
+  border: 1px solid hsl(214, 16%, 92%);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  transition: var(--transition);
+  min-height: 80px;
+}
+
+.court-card:hover {
+  background: var(--bg-secondary);
+  border-color: hsl(214, 16%, 84%);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+  transform: translateY(-2px);
+}
+
+/* Court Icon Column */
+.court-icon-col {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 12px;
+}
+
+.court-svg {
+  width: 32px;
+  height: 48px;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  flex-shrink: 0;
+}
+
+/* Court Number Badge */
+.court-number-col {
+  margin-right: 16px;
+}
+
+.court-badge-ball {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  box-shadow: 0 3px 8px rgba(181, 230, 29, 0.5);
+  flex-shrink: 0;
+  transition: var(--transition);
+}
+
+.court-card:hover .court-badge-ball {
+  transform: scale(1.08) rotate(8deg);
+}
+
+/* Adjust card border for weather-closed courts */
+.court-card.weather-closed {
+  background: hsl(354, 60%, 98%);
+  border-color: hsl(354, 40%, 90%);
+}
+
+/* Adjust card border for fully booked courts */
+.court-card.fully-booked {
+  background: hsl(220, 10%, 97%);
+  border-color: hsl(220, 10%, 92%);
+}
+
+/* Court Status Column */
+.court-status-col {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0; /* Prevents overflow in absolute/flex containers */
+}
+
+/* Status Text Badges */
+.status-text {
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.status-text.free {
+  color: var(--color-free);
+}
+
+.status-text.warning {
+  color: var(--color-warning);
+  animation: pulse 2s infinite ease-in-out;
+}
+
+.status-text.booked {
+  color: var(--text-secondary);
+}
+
+/* Time Pills Container */
+.time-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+/* Hour Pill Button */
+.hour-pill {
+  display: inline-block;
+  background-color: var(--color-free-bg);
+  border: 1px solid hsl(142, 60%, 80%);
+  color: var(--color-free);
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  transition: var(--transition);
+  text-align: center;
+  cursor: pointer;
+}
+
+.hour-pill:hover {
+  background-color: var(--color-free);
+  border-color: var(--color-free);
+  color: var(--bg-secondary);
+  box-shadow: var(--shadow-glow-green);
+  transform: scale(1.05);
+}
+
+/* Footer Section */
+.app-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  border-top: 1px solid var(--border-color);
+  padding-top: 16px;
+}
+
+.sync-status {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.disclaimer-links a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: var(--transition);
+  border-bottom: 1px dashed var(--border-color);
+  padding-bottom: 2px;
+}
+
+.disclaimer-links a:hover {
+  color: var(--text-primary);
+  border-bottom-color: var(--text-primary);
+}
+
+/* Loading Skeletons */
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: hsl(220, 20%, 96%) !important;
+  border-color: hsl(214, 16%, 92%) !important;
+}
+
+.skeleton::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.6) 20%,
+    rgba(255, 255, 255, 0.8) 60%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  animation: shimmer 1.5s infinite;
+}
+
+.skeleton .court-icon-col {
+  width: 32px;
+  height: 48px;
+  background: hsl(220, 15%, 90%);
+  border-radius: 4px;
+}
+
+.skeleton .court-number-col {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: hsl(220, 15%, 90%);
+}
+
+.skeleton .court-status-col {
+  height: 20px;
+  background: hsl(220, 15%, 90%);
+  border-radius: 4px;
+}
+
+/* Animations */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes pulse {
+  0% { opacity: 1; }
+  50% { opacity: 0.65; }
+  100% { opacity: 1; }
+}
